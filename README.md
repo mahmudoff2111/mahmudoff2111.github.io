@@ -1,0 +1,1 @@
+ichimdagi gaplar
