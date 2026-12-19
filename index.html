@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ichimdagi gaplar: kechirim maktubi va yurakli QR kod</title>
+<meta name="description" content="Sevgilingizdan kechirim so'rashning chiroyli yo'li. Telegram botda samimiy maktub yozing, rasmlaringizni qo'shing va uni yurakchalardan iborat QR kodga aylantiring. Bitta QR kod 4 000 so'm.">
+<meta name="theme-color" content="#d12f5b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Ichimdagi gaplar: kechirim maktubi va yurakli QR kod">
+<meta property="og:description" content="Samimiy maktub yozing, rasm qo'shing va uni yurakchalardan iborat QR kodga aylantiring. Telegram bot orqali.">
+<meta property="og:image" content="qr.png">
+<!-- Domen olgach shu qatorni oching va o'z manzilingizni yozing:
+<link rel="canonical" href="https://SIZNING-DOMEN/"> -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d12f5b' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@400;500;600;800&display=swap">
+<style>
+:root{
+  --bg:#fbf4f5; --surface:#ffffff; --ink:#34101f; --muted:#7b5a66; --line:#ecd9de;
+  --accent:#d12f5b; --accent-ink:#ffffff; --soft:#f8dfe6;
+  --ui:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --hand:"Caveat","Segoe Script","Bradley Hand",cursive;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#170b13; --surface:#241520; --ink:#f7e8ee; --muted:#b995a3; --line:#3a2330;
+    --accent:#ff6b8e; --accent-ink:#2a0b16; --soft:#33192a; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--ui);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.wrap{max-width:980px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand svg{width:22px;height:22px;fill:var(--accent);flex:none}
+.btn{
+  display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  font:800 16px var(--ui);padding:14px 22px;border-radius:14px;text-align:center
+}
+.btn.small{font-size:14px;padding:10px 16px;border-radius:12px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.hero{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);padding-block:20px 48px;align-items:center}
+@media(min-width:820px){.hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;padding-block:40px 72px}}
+h1{margin:0 0 14px;font-size:clamp(34px,7vw,58px);line-height:1.02;font-weight:800;letter-spacing:-.035em;text-wrap:balance}
+h1 em{font:700 1.2em/1 var(--hand);font-style:normal;color:var(--accent)}
+.lead{margin:0 0 22px;color:var(--muted);max-width:50ch}
+.price-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.sample{margin:0;justify-self:center;width:min(100%,360px)}
+.sample img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+.sample figcaption{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+
+section{padding-block:40px;border-top:1px solid var(--line)}
+h2{margin:0 0 18px;font-size:clamp(24px,4.5vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 64px;position:relative;min-width:0}
+.steps li::before{content:counter(s);position:absolute;left:18px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;margin-bottom:2px}
+.two{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two p{margin:0;color:var(--muted)}
+.big{font-size:44px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0 0 6px;color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding-block:14px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-weight:800}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--muted)}
+.cta{text-align:center;padding-block:48px 56px;border-top:1px solid var(--line)}
+.cta h2{margin-inline:auto;max-width:20ch}
+footer{padding-block:20px 32px;color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</svg>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><svg aria-hidden="true"><use href="#heart"/></svg>Ichimdagi gaplar</a>
+    <a class="btn small" href="https://t.me/ichimdagigaplaruz_bot">Botga o'tish</a>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Ichingizdagi gaplarni <em>yurakli</em> QR kodga aylantiring</h1>
+        <p class="lead">Sevgilingizdan kechirim so'rashning chiroyli yo'li. Samimiy maktub yozing, rasmlaringizni qo'shing va uni skaner qilinadigan, yurakchalardan iborat QR kodga aylantiring.</p>
+        <a class="btn" href="https://t.me/ichimdagigaplaruz_bot">Telegram botda boshlash</a>
+        <p class="price-note">Bitta QR kod: 4 000 so'm</p>
+      </div>
+      <figure class="sample">
+        <img src="qr.png" width="640" height="640" alt="Yurakchalardan iborat QR kod namunasi">
+        <figcaption>Namuna. Telefon kamerasi bilan skaner qilib ko'ring, u sizni botga olib boradi.</figcaption>
+      </figure>
+    </div>
+
+    <section id="qanday">
+      <h2>Qanday ishlaydi</h2>
+      <ol class="steps">
+        <li><b>Botga kiring</b>Telegramda @ichimdagigaplaruz_bot ni oching va «Maktub yaratish» tugmasini bosing.</li>
+        <li><b>Maktubni yozing</b>Maktub kimga va kimdan ekanini, matnini va 4 tagacha rasmni yuboring, so'ng uslubni tanlang.</li>
+        <li><b>To'lang</b>4 000 so'mni Payme, Click yoki kartaga o'tkazma orqali to'laysiz.</li>
+        <li><b>QR kodni oling</b>Yurakchalardan iborat QR kodni sevgilingizga yuboring yoki chop etib, gul va sovg'aga yopishtiring.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="two">
+        <div>
+          <h2>Nima uchun QR kod</h2>
+          <p>Sevgilingiz telefon kamerasini QR kodga qaratishi bilan sizning maktubingiz ochiladi: qo'lyozmaga o'xshash chiroyli sahifa, undagi rasmlar va yurakdan aytilgan so'zlar. Maktub uchta uslubda bo'ladi: Atirgul, Tun va Shaftoli.</p>
+        </div>
+        <div>
+          <h2>Narxi</h2>
+          <p class="big">4 000 so'm</p>
+          <p>Bitta QR kod uchun. To'lov usullari: Payme, Click va kartaga o'tkazma.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="savollar">
+      <h2>Ko'p so'raladigan savollar</h2>
+      <details>
+        <summary>QR kodni qanday skaner qilaman?</summary>
+        <p>Telefon kamerasini QR kodga qarating. iPhone va ko'pchilik Android telefonlarida alohida dastur kerak emas, kamera o'zi havolani ko'rsatadi.</p>
+      </details>
+      <details>
+        <summary>Rasm qo'shish shartmi?</summary>
+        <p>Yo'q. Maktubga 4 tagacha rasm qo'shish mumkin, lekin faqat matn bilan ham yuborsa bo'ladi.</p>
+      </details>
+      <details>
+        <summary>Qaysi to'lov usullari bor?</summary>
+        <p>Payme, Click va kartaga o'tkazma. Karta orqali to'langanda chek tekshirilgach QR kod yuboriladi.</p>
+      </details>
+      <details>
+        <summary>Hammasi qayerda bo'ladi?</summary>
+        <p>Butun jarayon Telegram botda: @ichimdagigaplaruz_bot. Sayt faqat bot haqida ma'lumot beradi.</p>
+      </details>
+    </section>
+
+    <section class="cta">
+      <h2>Ichingizdagi gaplarni aytish vaqti keldi</h2>
+      <a class="btn" href="https://t.me/ichimdagigaplaruz_bot">Telegram botda boshlash</a>
+    </section>
+  </main>
+
+  <footer>Ichimdagi gaplar · <a href="https://t.me/ichimdagigaplaruz_bot">@ichimdagigaplaruz_bot</a></footer>
+</div>
+</body>
+</html>

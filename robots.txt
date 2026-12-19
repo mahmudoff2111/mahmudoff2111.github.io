@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Domen olgach SIZNING-DOMEN o'rniga o'z domeningizni yozing
+Sitemap: https://SIZNING-DOMEN/sitemap.xml
